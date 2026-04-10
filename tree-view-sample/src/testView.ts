@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { validSymbolThemeIconIds } from './validSymbolThemeIcons';
 
 export class TestView {
 
@@ -38,7 +39,50 @@ const tree: any = {
 	'b': {
 		'ba': {},
 		'bb': {}
-	}
+	},
+	/**
+	 * All valid symbol theme icon ids, from the VSCode API icon doc:
+	 * https://code.visualstudio.com/api/references/icons-in-labels#icon-listing
+	 */
+	'symbol-array': { },
+	'symbol-boolean': { },
+	'symbol-class': { },
+	'symbol-color': { },
+	'symbol-constant': { },
+	'symbol-constructor': { },
+	'symbol-enum': { },
+	'symbol-enum-member': { },
+	'symbol-event': { },
+	'symbol-field': { },
+	'symbol-file': { },
+	'symbol-folder': { },
+	'symbol-function': { },
+	'symbol-interface': { },
+	'symbol-key': { },
+	'symbol-keyword': { },
+	'symbol-method': { },
+	'symbol-misc': { },
+	'symbol-module': { },
+	'symbol-namespace': {},
+	'symbol-null': { },
+	'symbol-number': {},
+	'symbol-numeric': { },
+	'symbol-object': {},
+	'symbol-operator': { },
+	'symbol-package': {},
+	'symbol-parameter': {},
+	'symbol-property': {},
+	'symbol-reference': {},
+	'symbol-ruler': {},
+	'symbol-snippet': {},
+	'symbol-string': {},
+	'symbol-struct': {},
+	'symbol-structure': {},
+	'symbol-text': {},
+	'symbol-type-parameter': {},
+	'symbol-unit': {},
+	'symbol-value': {},
+	'symbol-variable': {},
 };
 const nodes: any = {};
 
@@ -76,6 +120,7 @@ function getTreeItem(key: string): vscode.TreeItem {
 	const tooltip = new vscode.MarkdownString(`$(zap) Tooltip for ${key}`, true);
 	return {
 		label: /**vscode.TreeItemLabel**/{ label: key, highlights: key.length > 1 ? [[key.length - 2, key.length - 1]] : void 0 } as any,
+		iconPath: validSymbolThemeIconIds.has(key) ? new vscode.ThemeIcon(key) : undefined,
 		tooltip,
 		collapsibleState: treeElement && Object.keys(treeElement).length ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None
 	};
